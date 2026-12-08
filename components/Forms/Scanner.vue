@@ -144,16 +144,16 @@
               <option v-if="containsTags(['f_cimtfstrategy'])" value="24">
                 &nbsp;&nbsp;&nbsp;&nbsp;cBoth
               </option>
-              <option v-if="isSubscribed" value="" disabled="">
+              <option v-if="containsTags(['f_active'])" value="" disabled="">
                 &nbsp;iMTF Setup
               </option>
-              <option v-if="isSubscribed" value="25">
+              <option v-if="containsTags(['f_active'])" value="25">
                 &nbsp;&nbsp;&nbsp;&nbsp;Green Shade
               </option>
-              <option v-if="isSubscribed" value="26">
+              <option v-if="containsTags(['f_active'])" value="26">
                 &nbsp;&nbsp;&nbsp;&nbsp;Red Shade
               </option>
-              <option v-if="isSubscribed" value="27">
+              <option v-if="containsTags(['f_active'])" value="27">
                 &nbsp;&nbsp;&nbsp;&nbsp;Any Shade
               </option>
               <option v-if="containsTags(['f_dvalue'])" value="" disabled="">
@@ -171,35 +171,35 @@
               <option v-if="containsTags(['f_dvalue'])" value="31">
                 &nbsp;&nbsp;&nbsp;&nbsp;Bear2
               </option>
-              <option v-if="isSubscribed" value="" disabled="">
+              <option v-if="containsTags(['f_active'])" value="" disabled="">
                 &nbsp;iMTF Trend
               </option>
-              <option v-if="isSubscribed" value="32">
+              <option v-if="containsTags(['f_active'])" value="32">
                 &nbsp;&nbsp;&nbsp;&nbsp;Bull
               </option>
-              <option v-if="isSubscribed" value="33">
+              <option v-if="containsTags(['f_active'])" value="33">
                 &nbsp;&nbsp;&nbsp;&nbsp;Bear
               </option>
-              <option v-if="isSubscribed" value="34">
+              <option v-if="containsTags(['f_active'])" value="34">
                 &nbsp;&nbsp;&nbsp;&nbsp;Both
               </option>
-              <option v-if="isSubscribed" value="" disabled="">
+              <option v-if="containsTags(['f_active'])" value="" disabled="">
                 &nbsp;iMTF Trend Cont.
               </option>
-              <option v-if="isSubscribed" value="35">
+              <option v-if="containsTags(['f_active'])" value="35">
                 &nbsp;&nbsp;&nbsp;&nbsp;Bull
               </option>
-              <option v-if="isSubscribed" value="36">
+              <option v-if="containsTags(['f_active'])" value="36">
                 &nbsp;&nbsp;&nbsp;&nbsp;Bear
               </option>
-              <option v-if="isSubscribed" value="37">
+              <option v-if="containsTags(['f_active'])" value="37">
                 &nbsp;&nbsp;&nbsp;&nbsp;Both
               </option>
             </select>
           </div>
         </div>
         <div class="col-md-3">
-          <div v-if="isSubscribed" class="mb-3">
+          <div v-if="containsTags(['f_active'])" class="mb-3">
             <label for="subject">CK Momentum</label>
             <select v-model="forms[timeframe].momentum" class="form-select" @change="formChanged">
               <option selected="" value="0">
@@ -230,7 +230,7 @@
           </div>
         </div>
         <div class="col-md-3">
-          <div v-if="isSubscribed" class="mb-3">
+          <div v-if="containsTags(['f_active'])" class="mb-3">
             <label>Optimize</label>
             <select v-model="forms[timeframe].optimize" class="form-select" @change="formChanged">
               <option selected="" value="0">
@@ -283,7 +283,7 @@
       </div>
       <div class="row">
         <div class="col-md-3">
-          <div v-if="isSubscribed" class="mb-3">
+          <div v-if="containsTags(['f_active'])" class="mb-3">
             <label>Price@iMTF</label>
             <select v-model="forms[timeframe].priceimtf" class="form-select" @change="formChanged">
               <option selected="" value="0">
@@ -326,7 +326,7 @@
           </div>
         </div>
         <div class="col-md-3">
-          <div v-if="isSubscribed" class="mb-3">
+          <div v-if="containsTags(['f_active'])" class="mb-3">
             <label>Bar</label>
             <select v-model="forms[timeframe].bar" class="form-select" @change="formChanged">
               <option selected="" value="0">
@@ -405,7 +405,7 @@
           </div>
         </div>
         <div class="col-md-3">
-          <div v-if="isSubscribed" class="mb-3">
+          <div v-if="containsTags(['f_active'])" class="mb-3">
             <label for="subject">Over Extension</label>
             <select v-model="forms[timeframe].overextension" class="form-select" @change="formChanged">
               <option selected="" value="0">
@@ -618,7 +618,7 @@
           </div>
         </div>
         <div class="col-md-3">
-          <div v-if="isSubscribed" class="mb-3">
+          <div v-if="containsTags(['f_active'])" class="mb-3">
             <label for="subject">vOpt</label>
             <select v-model="forms[timeframe].vopt" class="form-select" multiple="true" @change="formChanged">
               <option selected="" value="">
@@ -940,7 +940,7 @@
             Create
           </button>
           <input v-model="profileName" />
-          <button v-if="isSubscribed" class="btn btn-sm btn-outline-dark resetButton" type="button" @click="reset()">
+          <button v-if="containsTags(['f_active'])" class="btn btn-sm btn-outline-dark resetButton" type="button" @click="reset()">
             Reset Filters
           </button>
         </div>
@@ -979,15 +979,6 @@ export default {
       profile: 'default',
       timeframe: 'W',
       changed: [],
-    }
-  },
-  computed: {
-  isSubscribed() {
-    const roles = this.$store.getters['app/getItem']('roles')
-    if (roles.includes('memberium_memberships-rtscannerleveliii')) {
-      return true
-    }
-    return this.$store.getters['app/getItem']('active')
     }
   },
   mounted() {

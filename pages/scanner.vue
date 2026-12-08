@@ -649,6 +649,9 @@ export default {
     },
     tagTranslation(tagValue) {
       let tags = []
+      if(tagValue.includes('2582')) {
+        tags.push('f_active')
+      }
       if(tagValue.includes('2845')) {
         tags.push('f_haBar')
       }
